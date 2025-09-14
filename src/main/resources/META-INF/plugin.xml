@@ -1,0 +1,62 @@
+<idea-plugin>
+    <id>com.fileSwitcher</id>
+    <name>File Switcher</name>
+    <version>1.0.0</version>
+    <vendor email="support@example.com" url="http://www.example.com">Your Company</vendor>
+
+    <description><![CDATA[
+        Automatically switch between opened files at configurable intervals.<br/>
+        <br/>
+        Features:<br/>
+        - Automatic file switching every X minutes (configurable from 1-60 minutes)<br/>
+        - Start/Stop control via Tools menu<br/>
+        - Auto-start option when project opens<br/>
+        - Settings available in File | Settings | Tools | File Switcher<br/>
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <b>Version 1.0.0</b><br/>
+        - Initial release<br/>
+        - Automatic file switching functionality<br/>
+        - Configurable interval settings<br/>
+        - Auto-start option<br/>
+    ]]></change-notes>
+
+    <!-- Compatible with PhpStorm and other IntelliJ-based IDEs -->
+    <idea-version since-build="193.0"/>
+
+    <!-- Plugin dependencies -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Settings/Preferences page -->
+        <projectConfigurable 
+            instance="com.fileSwitcher.FileSwitcherConfigurable"
+            displayName="File Switcher"
+            groupId="tools"/>
+        
+        <!-- Service for storing settings -->
+        <projectService 
+            serviceImplementation="com.fileSwitcher.FileSwitcherSettings"/>
+        
+        <!-- Service for file switching logic -->
+        <projectService 
+            serviceImplementation="com.fileSwitcher.FileSwitcherService"/>
+        
+        <!-- Startup activity for auto-start -->
+        <postStartupActivity 
+            implementation="com.fileSwitcher.FileSwitcherStartupActivity"/>
+    </extensions>
+
+    <actions>
+        <!-- Add action to Tools menu -->
+        <action id="FileSwitcher.Toggle" 
+                class="com.fileSwitcher.FileSwitcherAction" 
+                text="File Switcher" 
+                description="Start/Stop automatic file switching">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt shift F"/>
+        </action>
+    </actions>
+
+</idea-plugin>
